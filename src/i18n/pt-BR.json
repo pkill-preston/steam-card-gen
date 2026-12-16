@@ -1,6 +1,8 @@
 {
   "level": "Nível",
   "games": "Jogos",
+  "badges": "Insígnias",
+  "reviews": "Análises",
   "achievements": "Conquistas",
   "friends": "Amigos",
   "memberSince": "Membro desde",
@@ -10,5 +12,14 @@
   "noFavoriteGame": "Nenhum jogo favorito público",
   "unknown": "Desconhecido",
   "hours": "horas",
-  "playtime": "Tempo de jogo"
+  "hoursOfPlay": "h de jogo",
+  "playtime": "Tempo de jogo",
+  "statusOffline": "Offline",
+  "statusOnline": "Online",
+  "statusBusy": "Ocupado",
+  "statusAway": "Ausente",
+  "statusSnooze": "Cochilando",
+  "statusLookingToTrade": "Querendo trocar",
+  "statusLookingToPlay": "Querendo jogar",
+  "statusInGame": "Em jogo"
 }

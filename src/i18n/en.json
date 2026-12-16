@@ -1,6 +1,8 @@
 {
   "level": "Level",
   "games": "Games",
+  "badges": "Badges",
+  "reviews": "Reviews",
   "achievements": "Achievements",
   "friends": "Friends",
   "memberSince": "Member since",
@@ -10,5 +12,14 @@
   "noFavoriteGame": "No public favorite game",
   "unknown": "Unknown",
   "hours": "hours",
-  "playtime": "Playtime"
+  "hoursOfPlay": "h played",
+  "playtime": "Playtime",
+  "statusOffline": "Offline",
+  "statusOnline": "Online",
+  "statusBusy": "Busy",
+  "statusAway": "Away",
+  "statusSnooze": "Snooze",
+  "statusLookingToTrade": "Looking to trade",
+  "statusLookingToPlay": "Looking to play",
+  "statusInGame": "In game"
 }

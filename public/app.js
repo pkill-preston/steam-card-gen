@@ -1,6 +1,7 @@
 const profileEl = document.getElementById('profile');
 const formatEl = document.getElementById('format');
 const langEl = document.getElementById('lang');
+const badgeEl = document.getElementById('badge');
 const generateBtn = document.getElementById('generate');
 const downloadZipBtn = document.getElementById('downloadZip');
 const statusEl = document.getElementById('status');
@@ -46,11 +47,33 @@ async function loadFormats() {
   }
 }
 
+async function loadBadges() {
+  const profile = getProfile();
+  const current = badgeEl.value;
+  badgeEl.innerHTML = '<option value="profile">Selo do perfil (favorito)</option><option value="none">Sem selo</option>';
+  if (!profile) return;
+  try {
+    const res = await fetch(`/api/badges?profile=${encodeURIComponent(profile)}`);
+    if (!res.ok) return;
+    const data = await res.json();
+    for (const b of data.badges || []) {
+      const opt = document.createElement('option');
+      opt.value = b.name;
+      opt.textContent = `${b.name}${b.xp ? ' · ' + b.xp : ''}`;
+      badgeEl.appendChild(opt);
+    }
+    if (['profile', 'none'].includes(current) || [...badgeEl.options].some((o) => o.value === current)) {
+      badgeEl.value = current;
+    }
+  } catch {}
+}
+
 function makeUrl(path) {
   const profile = getProfile();
   const params = new URLSearchParams();
   params.set('profile', profile);
   params.set('lang', langEl.value);
+  params.set('badge', badgeEl.value || 'profile');
   if (path === '/api/card') params.set('format', formatEl.value);
   return `${path}?${params.toString()}`;
 }
@@ -132,6 +155,10 @@ async function downloadZip() {
 generateBtn.addEventListener('click', generate);
 downloadZipBtn.addEventListener('click', downloadZip);
 profileEl.addEventListener('keydown', (e) => { if (e.key === 'Enter') generate(); });
+profileEl.addEventListener('change', loadBadges);
+profileEl.addEventListener('blur', loadBadges);
 formatEl.addEventListener('change', () => { if (previewImg.src && !previewImg.src.startsWith('data:') && getProfile()) generate(); });
+badgeEl.addEventListener('change', () => { if (previewImg.src && !previewImg.src.startsWith('data:') && getProfile()) generate(); });
 
 loadFormats();
+loadBadges();

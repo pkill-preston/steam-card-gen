@@ -51,10 +51,11 @@ export interface RenderResult {
   isPrivate: boolean;
 }
 
-export async function renderCardPng(steamId64: string, format: FormatPreset, lang: string): Promise<RenderResult> {
-  const profile = await mapProfile(steamId64);
+export async function renderCardPng(steamId64: string, format: FormatPreset, lang: string, badge?: string): Promise<RenderResult> {
+  const profile = await mapProfile(steamId64, { badge });
   const { labels } = getLabels(lang);
-  const qrDataUrl = await makeQrDataUrl(profile.profileUrl);
+  const addFriendUrl = `https://s.team/p/${profile.friendCode}`;
+  const qrDataUrl = await makeQrDataUrl(addFriendUrl);
   const css = await getCss();
   const html = renderCardHtml({ profile, format, labels, qrDataUrl, css });
 
@@ -66,6 +67,7 @@ export async function renderCardPng(steamId64: string, format: FormatPreset, lan
   try {
     const page = await context.newPage();
     await page.setContent(html, { waitUntil: "load" });
+    await page.evaluate(async () => { await (document as any).fonts?.ready; });
     await page.waitForTimeout(500);
     await page.evaluate(async () => {
       const imgs = Array.from(document.images);
@@ -73,6 +75,7 @@ export async function renderCardPng(steamId64: string, format: FormatPreset, lan
         if (img.complete) return Promise.resolve();
         return new Promise<void>((res) => { img.onload = () => res(); img.onerror = () => res(); });
       }));
+      await (document as any).fonts?.ready;
     });
     const png = await page.screenshot({ type: "png", fullPage: false });
     return { png: Buffer.from(png), partial: profile.partial, isPrivate: profile.isPrivate };

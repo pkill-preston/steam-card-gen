@@ -79,6 +79,7 @@ Returns a PNG image.
 | `profile` | Yes | none | Profile URL, vanity name, or SteamID64 |
 | `format` | No | `desktop` | A preset name from the [formats table](#supported-formats) |
 | `lang` | No | `pt-BR` | `pt-BR` or `en` |
+| `badge` | No | `profile` | `profile` (favorite badge), `none`, or a badge name/id from `/api/badges` |
 
 Example:
 
@@ -96,6 +97,11 @@ Returns a ZIP file with one PNG per preset.
 |---|---|---|---|
 | `profile` | Yes | none | Profile URL, vanity name, or SteamID64 |
 | `lang` | No | `pt-BR` | `pt-BR` or `en` |
+| `badge` | No | `profile` | Badge selection, same as `/api/card` |
+
+### `GET /api/badges`
+
+Returns the scraped badges (profile favorite first) for the badge selector.
 
 ### Error responses
 
@@ -138,7 +144,7 @@ Platform image specs change over time. Check the official help pages for Instagr
 
 - **wide**: left panel with art on the right, matching the original design.
 - **square** and **portrait**: centered panel over a blurred background illustration.
-- **story**: vertical stack with 250 px safe zones at the top and bottom for platform UI.
+- **story**: vertical stack centered over the background with visible space above and below.
 - **banner**: avatar, name, and handle only. Stats, favorite game, and friend code are hidden.
 
 ## Data sources
@@ -147,9 +153,12 @@ Platform image specs change over time. Check the official help pages for Instagr
 |---|---|
 | Vanity name resolution | `ISteamUser/ResolveVanityURL` |
 | Name, avatar, country, status | `ISteamUser/GetPlayerSummaries/v2` |
+| Profile background image | Scraped from the Steam Community profile page |
 | Steam level | `IPlayerService/GetSteamLevel/v1` |
 | Level badge and XP line | `IPlayerService/GetBadges/v1` |
-| Games count and favorite game | `IPlayerService/GetOwnedGames/v1` |
+| Games count | `IPlayerService/GetOwnedGames/v1` |
+| Reviews count | Scraped from the public Steam Community profile reviews page |
+| Favorite game (name, playtime, achievements) | Scraped from the profile's "Favorite Game" showcase, falling back to the most played owned game |
 | Achievements | `ISteamUserStats/GetPlayerAchievements` and `GetSchemaForGame` |
 | Friends count | `ISteamUser/GetFriendList/v1` (public profiles only) |
 | Member since year | `steamcommunity.com/profiles/<id>/?xml=1` |
@@ -165,7 +174,7 @@ friendCode = steamId64 - 76561197960265728
 
 For example, SteamID64 `76561198142411906` gives friend code `182146178`.
 
-Missing fields: DLC count and review count do not come from a single endpoint. They are shown only when they can be fetched and hidden otherwise.
+Badge shown on the card is scraped from the profile's favorite badge; use the `badge` option (`profile`, `none`, or a badge name/id) or the "Selo exibido" selector in the UI to switch between the profile badge, no badge, or any badge from `/badges/`. Missing fields (such as review count) are hidden rather than shown as zero.
 
 ## Private profiles
 
