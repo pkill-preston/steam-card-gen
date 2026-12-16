@@ -18,6 +18,7 @@ describe("formats", () => {
     expect(names).toContain("ig-portrait");
     expect(names).toContain("og-card");
     expect(names).toContain("ig-landscape");
+    expect(names).toContain("desktop");
     expect(names).toContain("ig-story");
     expect(names).toContain("pinterest-pin");
   });
@@ -26,6 +27,8 @@ describe("formats", () => {
     expect(FORMATS["ig-square"].layout).toBe("square");
     expect(FORMATS["ig-portrait"].layout).toBe("portrait");
     expect(FORMATS["og-card"].layout).toBe("wide");
+    expect(FORMATS.desktop.width).toBe(1920);
+    expect(FORMATS.desktop.height).toBe(1080);
     expect(FORMATS["ig-story"].layout).toBe("story");
   });
 });

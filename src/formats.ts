@@ -14,6 +14,7 @@ export const FORMATS: Record<string, FormatPreset> = {
   "ig-portrait": { name: "ig-portrait", width: 1080, height: 1350, ratio: "4:5", layout: "portrait", use: "Portrait (4:5) — Instagram and Threads feed" },
   "og-card": { name: "og-card", width: 1200, height: 630, ratio: "1.91:1", layout: "wide", use: "Landscape (1.91:1) — link previews and feeds" },
   "ig-landscape": { name: "ig-landscape", width: 1080, height: 566, ratio: "1.91:1", layout: "wide", use: "Landscape feed (1.91:1) — Instagram and Facebook" },
+  desktop: { name: "desktop", width: 1920, height: 1080, ratio: "16:9", layout: "wide", use: "Desktop wallpaper (16:9)" },
   "ig-story": { name: "ig-story", width: 1080, height: 1920, ratio: "9:16", layout: "story", use: "Vertical full-screen (9:16) — Stories and Reels" },
   "pinterest-pin": { name: "pinterest-pin", width: 1000, height: 1500, ratio: "2:3", layout: "portrait", use: "Pinterest pin (2:3)" }
 };

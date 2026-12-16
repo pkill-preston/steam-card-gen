@@ -13,7 +13,16 @@ let cssCache: string | null = null;
 
 async function getBrowser(): Promise<Browser> {
   if (!browserPromise) {
-    browserPromise = chromium.launch({ args: ["--no-sandbox"] });
+    if (process.env.VERCEL) {
+      const chromiumBinary = (await import("@sparticuz/chromium")).default;
+      browserPromise = chromium.launch({
+        args: chromiumBinary.args,
+        executablePath: await chromiumBinary.executablePath(),
+        headless: true
+      });
+    } else {
+      browserPromise = chromium.launch({ args: ["--no-sandbox"] });
+    }
   }
   return browserPromise;
 }

@@ -14,6 +14,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const app = express();
+export default app;
 app.disable("x-powered-by");
 
 const publicDir = path.resolve(process.cwd(), "public");
