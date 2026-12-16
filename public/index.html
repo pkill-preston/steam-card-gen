@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Steam Card Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="eyebrow">Steam Profile Card Generator</p>
+      <h1>Gere um card do seu perfil Steam</h1>
+      <p class="sub">Cole a URL, vanity ou SteamID64. Escolha o formato e baixe o PNG.</p>
+    </header>
+
+    <main class="layout">
+      <section class="controls card">
+        <label class="field">
+          <span>Perfil Steam</span>
+          <input id="profile" type="text" placeholder="https://steamcommunity.com/id/gabe ou gabe ou 7656..." />
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Formato</span>
+            <select id="format"></select>
+          </label>
+          <label class="field">
+            <span>Idioma</span>
+            <select id="lang">
+              <option value="pt-BR" selected>Português (pt-BR)</option>
+              <option value="en">English (en)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="generate" class="btn primary">Gerar card</button>
+          <button id="downloadZip" class="btn secondary">Baixar ZIP (todos)</button>
+        </div>
+
+        <p id="status" class="status" aria-live="polite"></p>
+        <p class="hint">A chave da Steam API fica só no servidor. Perfis privados mostram apenas dados públicos.</p>
+      </section>
+
+      <section class="preview card">
+        <div class="preview-head">
+          <span>Preview</span>
+          <a id="downloadPng" class="link disabled" href="#" download>Baixar PNG</a>
+        </div>
+        <div class="preview-frame">
+          <img id="previewImg" alt="Preview do card" />
+          <div id="empty" class="empty">O preview aparece aqui.</div>
+        </div>
+        <div id="meta" class="meta"></div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Não afiliado à Valve/Steam. Arte dos jogos pertence aos respectivos donos.</span>
+    </footer>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Placeholder: add a generated example card PNG here (docs/example-card.png).

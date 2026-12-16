@@ -1,0 +1,14 @@
+{
+  "level": "Nível",
+  "games": "Jogos",
+  "achievements": "Conquistas",
+  "friends": "Amigos",
+  "memberSince": "Membro desde",
+  "favoriteGame": "Jogo favorito",
+  "friendCode": "Código de amigo",
+  "privateProfile": "Perfil privado - alguns dados estão ocultos",
+  "noFavoriteGame": "Nenhum jogo favorito público",
+  "unknown": "Desconhecido",
+  "hours": "horas",
+  "playtime": "Tempo de jogo"
+}
